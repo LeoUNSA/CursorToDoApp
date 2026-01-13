@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Task Manager</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    h1 { margin-bottom: 1rem; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 0.35rem 0; }
+    .done { color: #666; text-decoration: line-through; }
+    form { margin-top: 1rem; }
+    input[type="text"] { padding: 0.4rem; width: 18rem; }
+    button { padding: 0.4rem 0.75rem; }
+  </style>
+</head>
+<body>
+  <h1>Task Manager</h1>
+
+  <ul>
+    {% for task in tasks %}
+      <li>
+        {% if task["done"] %}
+          <span class="done">{{ task["text"] }}</span>
+        {% else %}
+          {{ task["text"] }} <a href="/complete/{{ task["id"] }}">[Complete]</a>
+        {% endif %}
+      </li>
+    {% else %}
+      <li>No tasks yet. Add one below!</li>
+    {% endfor %}
+  </ul>
+
+  <form action="/add" method="post">
+    <input type="text" name="task_text" placeholder="New task" required>
+    <button type="submit">Add</button>
+  </form>
+</body>
+</html>
